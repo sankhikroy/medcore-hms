@@ -24,3 +24,223 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+html[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+html[data-theme="dark"] body {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .bg-white {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+html[data-theme="dark"] .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] :is(.text-slate-950, .text-slate-900) {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] :is(.text-slate-800, .text-slate-700) {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] :is(.text-slate-600, .text-slate-500) {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] :is(
+  .border-slate-100,
+  .border-slate-200,
+  .border-slate-300
+) {
+  border-color: #475569 !important;
+}
+
+.print-invoice {
+  display: none;
+}
+
+.discharge-summary-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+  }
+
+  .admin-dashboard {
+    display: none !important;
+  }
+
+  .live-command-center {
+    display: none !important;
+  }
+
+  .print-invoice {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    width: 100%;
+    background: #fff;
+    color: #111827;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+  }
+
+  .invoice-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 2px solid #0e7490;
+    padding-bottom: 16px;
+  }
+
+  .invoice-brand {
+    color: #0e7490;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .invoice-header h1 {
+    margin-top: 6px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .invoice-status {
+    text-align: right;
+    font-size: 11px;
+  }
+
+  .invoice-patient {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    margin: 20px 0;
+  }
+
+  .invoice-patient h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    border-bottom: 1px solid #d1d5db;
+    padding: 9px 7px;
+    vertical-align: top;
+  }
+
+  .invoice-table thead,
+  .invoice-table tfoot {
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+
+  .invoice-table tfoot th {
+    border-top: 2px solid #0e7490;
+    font-size: 14px;
+  }
+
+  .invoice-note {
+    margin-top: 18px;
+    color: #4b5563;
+    font-size: 10px;
+  }
+
+  .clinician-app {
+    display: none !important;
+  }
+
+  .discharge-summary-print {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    width: 100%;
+    background: #fff;
+    color: #111827;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+  }
+
+  .discharge-summary-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 2px solid #0e7490;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .discharge-summary-brand {
+    color: #0e7490;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .discharge-summary-header h1 {
+    margin-top: 5px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .discharge-summary-print section {
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+
+  .discharge-summary-print h2 {
+    margin-bottom: 6px;
+    color: #0e7490;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .discharge-summary-print table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .discharge-summary-print th,
+  .discharge-summary-print td {
+    border-bottom: 1px solid #d1d5db;
+    padding: 6px;
+    vertical-align: top;
+  }
+
+  .discharge-summary-entry {
+    margin: 6px 0;
+    border-bottom: 1px solid #d1d5db;
+    padding: 6px 0;
+  }
+}
